@@ -25,7 +25,8 @@ sources:
 status:
   scope: >-
     The nine numbered results, supporting arguments, examples and the
-    auxiliary lemmas of the v1 proof development. The challenge reproduces
+    auxiliary lemmas of the v1 proof development, with 28 additional statements
+    spelling out intermediate results and example calculations from v1. The challenge reproduces
     the definitions and theorem statements, with one proof placeholder
     per comparison target. The solution does not import the challenge.
   sorry_count: 0
@@ -580,5 +581,117 @@ alignment:
       status: proved
     - source: "Theorem 1 and (7)"
       lean: Runs.classification
+      module: Solution
+      status: proved
+    - source: "Section 1, after (1)"
+      lean: Runs.length_residue
+      module: Solution
+      status: proved
+    - source: "Theorem 5, final displayed identity"
+      lean: Runs.length_recurrence
+      module: Solution
+      status: proved
+    - source: "Lemma 3"
+      lean: Runs.split_block
+      module: Solution
+      status: proved
+    - source: "Section 2, proof of (7)"
+      lean: Runs.adjacent_identity
+      module: Solution
+      status: proved
+    - source: "Theorem 1, bijection"
+      lean: Runs.unique_pair
+      module: Solution
+      status: proved
+    - source: "Theorem 1 (2)"
+      lean: Runs.pair_profile
+      module: Solution
+      status: proved
+    - source: "Lemma 4, valuation criterion"
+      lean: Runs.valuation_support
+      module: Solution
+      status: proved
+    - source: "Section 3, interval property cited via Nowicki"
+      lean: Runs.valuation_interval
+      module: Solution
+      status: proved
+    - source: "Theorem 6, lower bound with e"
+      lean: Runs.scaled_first
+      module: Solution
+      status: proved
+    - source: "Section 1, table"
+      lean: Runs.example_table
+      module: Solution
+      status: proved
+    - source: "Proof of Theorem 8, leading digit"
+      lean: Runs.leading_position
+      module: Solution
+      status: proved
+    - source: "Section 5, index for (11)"
+      lean: Runs.first_candidate
+      module: Solution
+      status: proved
+    - source: "Section 5, first occurrence in (11)"
+      lean: Runs.requested_first
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), digit string and stopping rule"
+      lean: Runs.tag_digits
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (12)"
+      lean: Runs.exceptional_window
+      module: Solution
+      status: proved
+    - source: "Theorem 8, complete intervals"
+      lean: Runs.kappa
+      module: Solution
+      status: proved
+    - source: "Theorem 9, set at the constructed index"
+      lean: Runs.pivot_set
+      module: Solution
+      status: proved
+    - source: "Theorem 9, choices in (15)"
+      lean: Runs.chain_choices
+      module: Solution
+      status: proved
+    - source: "Proof of Theorem 8, repeated candidates"
+      lean: Runs.repeat_digit
+      module: Solution
+      status: proved
+    - source: "Proof of Theorem 1, reflection"
+      lean: Runs.reflected_start
+      module: Solution
+      status: proved
+    - source: "Proof of Theorem 1, column zero"
+      lean: Runs.at_zero
+      module: Solution
+      status: proved
+    - source: "Section 2 (6), full set of borrow levels"
+      lean: Runs.borrow_levels
+      module: Solution
+      status: proved
+    - source: "Section 5, maximum seven"
+      lean: Runs.example_seven_shells
+      module: Solution
+      status: proved
+    - source: "Section 5, incomparable tags and both indices"
+      lean: Runs.example_comparison
+      module: Solution
+      status: proved
+    - source: "Section 5, uniqueness over all rows"
+      lean: Runs.example_unique
+      module: Solution
+      status: proved
+    - source: "Section 1, ordered list of runs"
+      lean: Runs.opening_order
+      module: Solution
+      status: proved
+    - source: "Section 1, singleton criterion over all rows"
+      lean: Runs.opening_inverse
+      module: Solution
+      status: proved
+    - source: "Proof of Theorem 8, initial row"
+      lean: Runs.initial_layers
       module: Solution
       status: proved

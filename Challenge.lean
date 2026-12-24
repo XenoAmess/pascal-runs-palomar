@@ -748,4 +748,119 @@ theorem classification {p : ℕ} (hp : p.Prime) (a n : ℕ) (ha : 0 < a) :
     IsGreatest (Lengths p a n) (L p n a) := by sorry
 end
 
+/- PaperDetails -/
+section
+open scoped Classical
+variable {p a n x l i j b r d e m u t : ℕ}
+
+theorem length_residue (hp : p.Prime) (hi : 0 < i) :
+    L p n i = (n+1) % p^(E p n+i) := by sorry
+
+theorem length_recurrence (p n i : ℕ) :
+    L p n (i+1) = L p n i + p^(E p n+i) * (n / p^(E p n+i) % p) := by sorry
+
+theorem split_block (hp : p.Prime) {z R : ℕ} (hn : n = p^b*m + R)
+    (hR : R < p^b) (hz : z ≤ m) (hr : r ≤ R) :
+    v p n (p^b*z+r) = v p m z + v p R r := by sorry
+
+theorem adjacent_identity (_hp : p.Prime) (hx : 0 < x) (hn : x ≤ n) :
+    v p n (x-1) + (n+1-x).factorization p = v p n x + x.factorization p := by sorry
+
+theorem unique_pair (hp : p.Prime) (ha : 0 < a) :
+    Run p a n x l ↔ ∃! w : ℕ × ℕ, w.1 ∈ Icc 1 a ∧ w.2 ≤ n / p^(E p n+w.1) ∧
+      x = p^(E p n+w.1)*w.2 ∧ l = L p n w.1 ∧ v p (n / p^(E p n+w.1)) w.2 = a-w.1 := by sorry
+
+theorem pair_profile (hp : p.Prime) {z : ℕ} (hz : z ≤ n / p^(E p n+i))
+    (hv : v p (n / p^(E p n+i)) z = a-i) (hr : r < L p n i) :
+    v p n (p^(E p n+i)*z+r) = a-i + v p (L p n i-1) r := by sorry
+
+theorem valuation_support (hp : p.Prime) (hd : 0 < d) :
+    (∃ x ≤ n, p^b ∣ x ∧ v p n x = d) ↔
+    ∃ k, b ≤ k ∧ n / p^k % p < p-1 ∧ p^(k+d) ≤ n := by sorry
+
+theorem valuation_interval (hp : p.Prime) (hx : x ≤ n) (hd : d ≤ v p n x) :
+    ∃ y ≤ n, v p n y = d := by sorry
+
+theorem scaled_first (hp : p.Prime) (ha : 2 ≤ a) (h : Rich p a n e) :
+    p^(e+(if p=2 then 2*a-1 else a)) + ∑ j ∈ range (a-1), p^(e+(j+1)) ≤ n := by sorry
+
+theorem example_table :
+    (List.range 3).map (fun j =>
+      let q := 2^(E 2 18+(j+1))
+      (q,18/q,3-(j+1),(hist 2 (18/q) (3-(j+1))).card)) =
+    [(2,9,2,4),(4,4,1,1),(8,2,0,2)] := by sorry
+
+theorem leading_position (hp : p.Prime) (ha : 0 < a) (hu : 0 < u)
+    (hb : u < p^(u.factorization p+a)) (hm : 0 < m) :
+    Nat.log p (rowAt p a u m) = u.factorization p + a + Nat.log p m := by sorry
+
+theorem first_candidate (hb : u < p^(u.factorization p+a)) (hl : l ∈ shorter p a u) :
+    ∃ i, i < a ∧ IsLeast {j : ℕ | 1 ≤ j ∧ u % p^(u.factorization p+j) = l} i := by sorry
+
+theorem requested_first (hp : p.Prime) (ha : 0 < a) (hu : 0 < u)
+    (hb : u < p^(u.factorization p+a)) (hi : 1 ≤ i) (hia : i < a) :
+    requested p u {l} i ↔ IsLeast {j : ℕ | 1 ≤ j ∧ u % p^(u.factorization p+j) = l} i := by sorry
+
+theorem tag_digits (hp : p.Prime) (ha : 0 < a) (hu : 0 < u)
+    (hb : u < p^(u.factorization p+a)) (hia : i < a)
+    (first : IsLeast {j : ℕ | 1 ≤ j ∧ u % p^(u.factorization p+j) = l} i) :
+    IsGreatest {t : ℕ | i+t ≤ a ∧ ∀ k, i ≤ k → k < i+t →
+      (u-1) / p^(u.factorization p+k) % p = p-1} (tag p a u l).1 ∧
+    (tag p a u l).2 = if i+(tag p a u l).1 = a then (tag p a u l).1 else 0 := by sorry
+
+theorem exceptional_window (hp : p.Prime) {s : ℕ} (hs : r ≤ s)
+    (lo : p^s ≤ m) (hi : m < p^(s+1)) :
+    ¬ Pass p r b m ↔ 0 < b ∧ p^(s+1-b) ∣ m+1 := by sorry
+
+theorem kappa (hp : p.Prime) (b : ℕ) :
+    (p-1)*(p^b/p) = if b=0 then 0 else (p-1)*p^(b-1) := by sorry
+
+theorem pivot_set (hp : p.Prime) (ha : 0 < a) (hu : 0 < u)
+    (hb : u < p^(u.factorization p+a)) (hbr : b ≤ r) :
+    present p a u (pivot p r b) = (shorter p a u).filter fun x => tag p a u x ≤ (r,b) := by sorry
+
+theorem chain_choices (hp : p.Prime) (ha : 0 < a) (hu : 0 < u)
+    (hb : u < p^(u.factorization p+a)) {S : Finset ℕ} {y : ℕ}
+    (hx : x ∈ shorter p a u \ S) (hy : y ∈ shorter p a u \ S)
+    (h : ∀ z ∈ shorter p a u \ S, ∃ w ∈ ({x,y} : Finset ℕ),
+      ((tag p a u w).2 = 0 ↔ (tag p a u z).2 = 0) ∧ (tag p a u w).1 ≤ (tag p a u z).1) :
+    Exclusions p a u S x y := by sorry
+
+theorem repeat_digit (hp : p.Prime) (hij : i < j) (h : L p n i = L p n j) :
+    n / p^(E p n+i) % p = 0 := by sorry
+
+theorem reflected_start (hp : p.Prime) (ha : 0 < a)
+    (h : Run p a n x l) : Run p a n (n-(x+(l-1))) l := by sorry
+
+theorem at_zero (hp : p.Prime) (ha : 0 < a) (n : ℕ) :
+    Run p a n 0 (L p n a) := by sorry
+
+theorem borrow_levels (hp : p.Prime) (hx : x ≤ n) (hn : n < p^m) :
+    (↑(B p n x m) : Set ℕ) = {j : ℕ | 1 ≤ j ∧ n % p^j < x % p^j} := by sorry
+
+theorem example_seven_shells :
+    rowAt 2 3 7 4 = 38 ∧ ∀ s : ℕ, 2 ≤ s →
+      ((Ico (2^s) (2^(s+1))).filter fun m =>
+        ¬ ({1,3} : Finset ℕ) ⊆ spectrum 2 3 (6+8*m)).card = 2 := by sorry
+
+theorem example_comparison :
+    ¬ tag 2 6 55 1 ≤ tag 2 6 55 23 ∧ ¬ tag 2 6 55 23 ≤ tag 2 6 55 1 ∧
+    7 ∈ present 2 6 55 2 ∧ 7 ∈ present 2 6 55 3 ∧
+    23 ∈ present 2 6 55 2 ∧ 23 ∉ present 2 6 55 3 := by sorry
+
+theorem example_unique (n : ℕ) :
+    spectrum 2 6 n = {3,7,55} ↔ n = 246 := by sorry
+
+theorem opening_order (x l : ℕ) :
+    Run 2 3 18 x l ↔ (x,l) ∈ [(0,3),(4,1),(6,1),(8,3),(12,1),(14,1),(16,3)] := by sorry
+
+theorem opening_inverse (n : ℕ) :
+    (IsGreatest (Lengths 2 3 n) 3 ∧ 1 ∈ Lengths 2 3 n) ↔
+      ∃ m, 2 ≤ m ∧ n = 2+8*m := by sorry
+
+theorem initial_layers (hp : p.Prime) (ha : 0 < a) (hu : 0 < u)
+    (hb : u < p^(u.factorization p+a)) (hi : i < a) :
+    ¬ (layer p a (rowAt p a u 0) i).Nonempty := by sorry
+end
+
 end Runs

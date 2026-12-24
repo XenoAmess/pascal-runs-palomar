@@ -22,8 +22,11 @@ proves that the two coordinates are determined uniquely.
 
 The solution uses the 24 modules from the v1 archive. The only source adjustment
 to these modules is to expose 26 local theorems and three local definitions
-by removing their `private` modifiers. The 132 targets include those 26 lemmas
-and all 106 previously public theorems. None of the proofs import the challenge.
+by removing their `private` modifiers. The 160 targets include those 26 lemmas,
+all 106 previously public theorems, and [28 further statements](PaperDetails.lean)
+that make specific passages in v1 explicit. They include uniqueness of both
+parameters in the run bijection, the first-index rule for the two digit
+statistics, and the unique row in the final example quantified over all rows. None of the proofs import the challenge.
 The mechanical check concerns these precise statements and their proofs.
 Correspondence to the prose requires mathematical review.
 
@@ -85,3 +88,34 @@ Names below are in the `Runs` namespace. Repeated names support multiple parts o
 - [Runs.Distribution](Runs/Distribution.lean) — `pick`
 - [Runs.Illustration](Runs/Illustration.lean) — `read_tag`
 - [Runs.Examples](Runs/Examples.lean) — `stats_seven`
+
+### Explicit statements for individual passages in v1
+
+- Section 1, after (1) — `length_residue`
+- Theorem 5, final displayed identity — `length_recurrence`
+- Lemma 3 — `split_block`
+- Section 2, proof of (7) — `adjacent_identity`
+- Theorem 1, bijection — `unique_pair`
+- Theorem 1 (2) — `pair_profile`
+- Lemma 4, valuation criterion — `valuation_support`
+- Section 3, interval property cited via Nowicki — `valuation_interval`
+- Theorem 6, lower bound with e — `scaled_first`
+- Section 1, table — `example_table`
+- Proof of Theorem 8, leading digit — `leading_position`
+- Section 5, index for (11) — `first_candidate`
+- Section 5, first occurrence in (11) — `requested_first`
+- Section 5 (11), digit string and stopping rule — `tag_digits`
+- Theorem 8 (12) — `exceptional_window`
+- Theorem 8, complete intervals — `kappa`
+- Theorem 9, set at the constructed index — `pivot_set`
+- Theorem 9, choices in (15) — `chain_choices`
+- Proof of Theorem 8, repeated candidates — `repeat_digit`
+- Proof of Theorem 1, reflection — `reflected_start`
+- Proof of Theorem 1, column zero — `at_zero`
+- Section 2 (6), full set of borrow levels — `borrow_levels`
+- Section 5, maximum seven — `example_seven_shells`
+- Section 5, incomparable tags and both indices — `example_comparison`
+- Section 5, uniqueness over all rows — `example_unique`
+- Section 1, ordered list of runs — `opening_order`
+- Section 1, singleton criterion over all rows — `opening_inverse`
+- Proof of Theorem 8, initial row — `initial_layers`

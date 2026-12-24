@@ -16,3 +16,4 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+roots = ["PaperDetails", "Solution"]

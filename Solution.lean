@@ -1,3 +1,3 @@
 module
 
-public import Runs
+public import PaperDetails
