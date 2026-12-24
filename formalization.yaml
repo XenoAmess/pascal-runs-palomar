@@ -1,0 +1,584 @@
+version: "v0.4"
+project:
+  name: Runs of Nonzero Binomial Coefficients Modulo Prime Powers
+  description: >-
+    In a row of Pascal's triangle, classify all maximal intervals of entries
+    surviving reduction modulo a prime power. Determine how many different
+    lengths occur and which sets of lengths occur for a given maximum.
+    Count rows satisfying inclusion or equality conditions on these sets.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B65, 05A10]
+sources:
+  - title: Runs of Nonzero Binomial Coefficients Modulo Prime Powers
+    type: article
+    id: 10.5281/zenodo.25602255
+    location: https://doi.org/10.5281/zenodo.25602255
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: Version 1 of the preprint and its Lean development.
+status:
+  scope: >-
+    The nine numbered results, supporting arguments, examples and the
+    auxiliary lemmas of the v1 proof development. The challenge reproduces
+    the definitions and theorem statements, with one proof placeholder
+    per comparison target. The solution does not import the challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex assisted with the mathematics, Lean proofs, computation,
+        writing, editing, statement extraction and verification setup.
+        The proof development uses Lean 4.37.1 and Mathlib.
+  notes: Jin Xu is the responsible maintainer.
+fidelity:
+  divergences: >-
+    Several claims are split into smaller theorems. Natural number identities
+    use addition to avoid truncated subtraction. In the exact-set problem
+    the fixed maximum is removed from both sets. Theorem 8 also permits
+    including the maximum in a request. Empirical tests and questions of
+    historical priority are outside the mathematical verification.
+review:
+  status: agent-reviewed
+  notes: Source comparison, Lean compilation and axiom checks. No claim of peer review.
+alignment:
+  namespace: Runs
+  statements:
+    - source: "Auxiliary lemma in Runs.Blocks"
+      lean: Runs.carry
+      module: Solution
+      status: proved
+    - source: "Section 2 (6)"
+      lean: Runs.count
+      module: Solution
+      status: proved
+    - source: "Section 2 (6)"
+      lean: Runs.live_iff
+      module: Solution
+      status: proved
+    - source: "Section 2 (6)"
+      lean: Runs.full
+      module: Solution
+      status: proved
+    - source: "Section 2 (6)"
+      lean: Runs.active
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Blocks"
+      lean: Runs.low
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7)"
+      lean: Runs.boundary
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Blocks"
+      lean: Runs.room
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Blocks"
+      lean: Runs.inside
+      module: Solution
+      status: proved
+    - source: "Lemma 3 and (2) / Theorem 1 and (7)"
+      lean: Runs.profile
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7)"
+      lean: Runs.block
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7)"
+      lean: Runs.run_iff
+      module: Solution
+      status: proved
+    - source: "Lemma 3 and (2)"
+      lean: Runs.borrow_scale
+      module: Solution
+      status: proved
+    - source: "Theorem 5 and Section 4 opening"
+      lean: Runs.length_step
+      module: Solution
+      status: proved
+    - source: "Section 1, layer membership"
+      lean: Runs.mem_layer
+      module: Solution
+      status: proved
+    - source: "Lemma 3 and (2)"
+      lean: Runs.scale
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.layer_size
+      module: Solution
+      status: proved
+    - source: "Corollary 2, start positions"
+      lean: Runs.mem_starts
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.decompose
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.frequency
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7)"
+      lean: Runs.spectrum_eq
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7)"
+      lean: Runs.bound
+      module: Solution
+      status: proved
+    - source: "Corollary 2, surviving columns"
+      lean: Runs.mem_liveSet
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.run_cover
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.run_start_unique
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.conservation
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.partition_valuation
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (3), (5)"
+      lean: Runs.mass
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Joint"
+      lean: Runs.mem_offsets
+      module: Solution
+      status: proved
+    - source: "Corollary 2 (4)"
+      lean: Runs.joint_count
+      module: Solution
+      status: proved
+    - source: "Section 1, example and table"
+      lean: Runs.sample_total
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.borrow_remove
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.borrow_interpolate
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Removal"
+      lean: Runs.borrowPrefix
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.borrow_realize
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.borrow_support
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.support_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.stairs_succ
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.stairs_lt
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.stairs_mod
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.stairs_floor
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.first_cap
+      module: Solution
+      status: proved
+    - source: "Theorem 6"
+      lean: Runs.firstRow_le
+      module: Solution
+      status: proved
+    - source: "Theorem 6"
+      lean: Runs.firstRow_two
+      module: Solution
+      status: proved
+    - source: "Theorem 6"
+      lean: Runs.firstRow_odd
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.firstRow_mod
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.firstRow_digit
+      module: Solution
+      status: proved
+    - source: "Theorem 6"
+      lean: Runs.firstRow_unit
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.First"
+      lean: Runs.firstRow_gap
+      module: Solution
+      status: proved
+    - source: "Theorem 6"
+      lean: Runs.firstRow_rich
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.last_layer
+      module: Solution
+      status: proved
+    - source: "Lemma 4, Theorem 5 (9)"
+      lean: Runs.layer_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 5 and Section 4 opening"
+      lean: Runs.mono_L
+      module: Solution
+      status: proved
+    - source: "Theorem 5 and Section 4 opening"
+      lean: Runs.sharp_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 5 and Section 4 opening"
+      lean: Runs.prime_case
+      module: Solution
+      status: proved
+    - source: "Theorem 6"
+      lean: Runs.first
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (12)"
+      lean: Runs.pass_first
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Count"
+      lean: Runs.count_shifted
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Count"
+      lean: Runs.count_partial
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (13)"
+      lean: Runs.count_shell
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (13)"
+      lean: Runs.count_exception
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (13)"
+      lean: Runs.count_through
+      module: Solution
+      status: proved
+    - source: "Theorem 9, least set and its witness"
+      lean: Runs.pass_mono
+      module: Solution
+      status: proved
+    - source: "Theorem 9, least set and its witness"
+      lean: Runs.pivot_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Windows"
+      lean: Runs.greatest_length
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.suffix_le
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.streak_exists
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.fit_iff
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.streak_congr
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7) / Theorem 7"
+      lean: Runs.max_length
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.L_digits
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.candidates
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.upper_envelope
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.row_data
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.fixed_longest
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.attainable
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.realizable_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.progression
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Cuts"
+      lean: Runs.absent_step
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.subset_iff
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.small_spectrum
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.stats_exist
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Targets"
+      lean: Runs.missing_digit
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), (14), proof of Theorem 8"
+      lean: Runs.layer_window
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Targets"
+      lean: Runs.low_digit
+      module: Solution
+      status: proved
+    - source: "Theorem 7"
+      lean: Runs.candidate_at
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Targets"
+      lean: Runs.transport
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Targets"
+      lean: Runs.suffix_test
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (12)"
+      lean: Runs.targets_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (12) / Theorem 8 (13)"
+      lean: Runs.census
+      module: Solution
+      status: proved
+    - source: "Theorem 9, least set and its witness"
+      lean: Runs.pivot_member
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Exact"
+      lean: Runs.maximum_mem
+      module: Solution
+      status: proved
+    - source: "Theorem 9, least set and its witness"
+      lean: Runs.least_spectrum
+      module: Solution
+      status: proved
+    - source: "Theorem 9, least set and its witness"
+      lean: Runs.exact_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 8 (13)"
+      lean: Runs.count_initial
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), input to Theorems 8\u20139"
+      lean: Runs.tag_spec
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), input to Theorems 8\u20139"
+      lean: Runs.tag_of_stats
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), input to Theorems 8\u20139"
+      lean: Runs.tag_shape
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), input to Theorems 8\u20139"
+      lean: Runs.tag_le
+      module: Solution
+      status: proved
+    - source: "Section 5 (11), input to Theorems 8\u20139"
+      lean: Runs.tag_max
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.present_subset
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.present_full
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.present_zero
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.tagged
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.forces_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.below_one
+      module: Solution
+      status: proved
+    - source: "Theorem 9, implication and exact realizability"
+      lean: Runs.down_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.four_terms
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.top_hits
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.hits_complement
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Distribution"
+      lean: Runs.pick
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.exact_as_spectrum
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.two_exclusions
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.exact_by_exclusion
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.distribution
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.distribution_one
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.distribution_top
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.hits_by_complement
+      module: Solution
+      status: proved
+    - source: "Theorem 9 (15)"
+      lean: Runs.hits_empty
+      module: Solution
+      status: proved
+    - source: "Section 5, final example"
+      lean: Runs.illustration_data
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Illustration"
+      lean: Runs.read_tag
+      module: Solution
+      status: proved
+    - source: "Section 5, final example"
+      lean: Runs.illustration_tags
+      module: Solution
+      status: proved
+    - source: "Section 5, final example"
+      lean: Runs.illustration_exact
+      module: Solution
+      status: proved
+    - source: "Section 4, final paragraph"
+      lean: Runs.first_examples
+      module: Solution
+      status: proved
+    - source: "Section 1, example and table"
+      lean: Runs.sample
+      module: Solution
+      status: proved
+    - source: "Section 1, example and table"
+      lean: Runs.sample_runs
+      module: Solution
+      status: proved
+    - source: "Section 5, examples"
+      lean: Runs.request_three
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runs.Examples"
+      lean: Runs.stats_seven
+      module: Solution
+      status: proved
+    - source: "Section 5, examples"
+      lean: Runs.request_seven
+      module: Solution
+      status: proved
+    - source: "Section 5, examples"
+      lean: Runs.forced_three
+      module: Solution
+      status: proved
+    - source: "Section 5, examples"
+      lean: Runs.tags_eight
+      module: Solution
+      status: proved
+    - source: "Theorem 1 and (7)"
+      lean: Runs.classification
+      module: Solution
+      status: proved
