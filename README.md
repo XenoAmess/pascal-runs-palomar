@@ -1,6 +1,6 @@
 # Runs of Nonzero Binomial Coefficients Modulo Prime Powers
 
-Lean proofs for [Jin Xu, preprint v1](https://doi.org/10.5281/zenodo.25602255).
+Lean proofs for [Jin Xu, preprint v2](https://doi.org/10.5281/zenodo.25605865).
 See [paper-release.json](paper-release.json) for the identifiers and [LICENSE](LICENSE) for terms.
 
 ## Reading the proof
@@ -20,11 +20,11 @@ in the statement file. All 38 definitions have explicit bodies. In particular
 `tag` uses a witness from the separately compared `stats_exist`, and `tag_of_stats`
 proves that the two coordinates are determined uniquely.
 
-The solution uses the 24 modules from the v1 archive. The only source adjustment
+The solution uses the 24 base modules and PaperDetails from the v2 archive. The only source adjustment
 to these modules is to expose 26 local theorems and three local definitions
 by removing their `private` modifiers. The 160 targets include those 26 lemmas,
 all 106 previously public theorems, and [28 further statements](PaperDetails.lean)
-that make specific passages in v1 explicit. They include uniqueness of both
+that make specific passages in v2 explicit. They include uniqueness of both
 parameters in the run bijection, the first-index rule for the two digit
 statistics, and the unique row in the final example quantified over all rows. None of the proofs import the challenge.
 The mechanical check concerns these precise statements and their proofs.
@@ -89,7 +89,7 @@ Names below are in the `Runs` namespace. Repeated names support multiple parts o
 - [Runs.Illustration](Runs/Illustration.lean) — `read_tag`
 - [Runs.Examples](Runs/Examples.lean) — `stats_seven`
 
-### Explicit statements for individual passages in v1
+### Explicit statements for individual passages in v2
 
 - Section 1, after (1) — `length_residue`
 - Theorem 5, final displayed identity — `length_recurrence`

@@ -17,16 +17,16 @@ classification:
 sources:
   - title: Runs of Nonzero Binomial Coefficients Modulo Prime Powers
     type: article
-    id: 10.5281/zenodo.25602255
-    location: https://doi.org/10.5281/zenodo.25602255
+    id: 10.5281/zenodo.25605865
+    location: https://doi.org/10.5281/zenodo.25605865
     relationship: formalizes
     authors: [Jin Xu]
-    note: Version 1 of the preprint and its Lean development.
+    note: Version 2 of the preprint and its Lean development.
 status:
   scope: >-
     The nine numbered results, supporting arguments, examples and the
-    auxiliary lemmas of the v1 proof development, with 28 additional statements
-    spelling out intermediate results and example calculations from v1. The challenge reproduces
+    auxiliary lemmas of the v2 proof development, with 28 additional statements
+    spelling out intermediate results and example calculations from v2. The challenge reproduces
     the definitions and theorem statements, with one proof placeholder
     per comparison target. The solution does not import the challenge.
   sorry_count: 0
